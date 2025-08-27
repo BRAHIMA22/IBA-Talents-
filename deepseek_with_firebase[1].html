@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBA Talents - منصة المواهب الأفريقية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #1e40af;
+            --accent: #10b981;
+            --accent-dark: #059669;
+            --text: #1f2937;
+            --light: #f9fafb;
+            --white: #ffffff;
+            --gray: #e5e7eb;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --purple: #8b5cf6;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            color: var(--text);
+            background-color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .app-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .section-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .section-bg.active {
+            opacity: 0.2;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--white);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .header-text p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .language-switcher {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+        
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-btn.active {
+            background: var(--white);
+            color: var(--primary);
+        }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border: none;
+            padding: 0.7rem 1.3rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-btn:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-btn i {
+            font-size: 1rem;
+        }
+        
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+        }
+        
+        .container {
+            flex: 1;
+            max-width: 1400px;
+            width: 95%;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        /* أنماط إضافية لخارطة التطوير المستقبلية */
+        .roadmap-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+            padding: 1rem;
+        }
+        
+        @media (max-width: 992px) {
+            .roadmap-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .roadmap-sidebar {
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .priority-section {
+            margin-bottom: 2rem;
+        }
+        
+        .priority-section h2 {
+            color: var(--secondary);
+            border-bottom: 2px solid var(--gray);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .priority-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .priority-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .priority-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .priority-indicator {
+            display: inline-block;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .priority-high {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .priority-medium {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .priority-low {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .ai-features {
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+        
+        .feature-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--gray);
+            padding-bottom: 1rem;
+        }
+        
+        .tab-btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            background: var(--light);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .feature-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .feature-content.active {
+            display: block;
+        }
+        
+        .job-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .job-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .job-card h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .job-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+        
+        .job-match {
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        
+        .personality-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .personality-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .personality-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .personality-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .personality-card h4 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .strength-level {
+            height: 8px;
+            background: var(--gray);
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .coach-container {
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+            border: 1px solid var(--gray);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+        
+        .coach-header {
+            padding: 1rem;
+            background: var(--purple);
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .coach-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--purple);
+            font-weight: bold;
+        }
+        
+        .coach-body {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: #f9f5ff;
+        }
+        
+        .coach-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--gray);
+            background: var(--white);
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .coach-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--gray);
+            border-radius: 20px;
+            resize: none;
+        }
+        
+        .send-btn {
+            background: var(--purple);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .message.sent {
+            align-self: flex-end;
+            background: var(--purple);
+            color: white;
+            border-bottom-right-radius: 0;
+        }
+        
+        .message.received {
+            align-self: flex-start;
+            background: var(--white);
+            border-bottom-left-radius: 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            margin-top: 0.3rem;
+            display: block;
+            text-align: right;
+        }
+        
+        .ai-insights {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+        }
+        
+        .ai-insights h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .insight-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .insight-item:last-child {
+            border-bottom: none;
+        }
+        
+        .insight-icon {
+            font-size: 1.2rem;
+            width: 35px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .timeline-container {
+            margin-top: 2rem;
+        }
+        
+        .timeline-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--primary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-content h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-date {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--white);
+            border: 4px solid var(--primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -12px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -12px;
+        }
+        
+        @media (max-width: 992px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+        }
+        
+        /* أنماط الصفحات الأخرى من الملف الثاني */
+        .hero {
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .hero h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--text);
+        }
+        
+        .action-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 0.9rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-decoration: none;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            box-shadow: 0 4px 8px rgba(30, 136, 229, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(30, 136, 229, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: var(--white);
+            box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, var(--accent-dark), #059669);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(16, 185, 129, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            color: var(--white);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            color: var(--white);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+        }
+        
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-img-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-img-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .profile-info {
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+        
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .skill-tag {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-dark);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .skill-tag .remove {
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: color 0.2s;
+        }
+        
+        .skill-tag .remove:hover {
+            color: var(--danger);
+        }
+        
+        .add-skill {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .add-skill input {
+            flex: 1;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-top: 3px solid var(--primary);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.3rem;
+        }
+        
+        .company-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .company-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .company-stat {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 3px solid var(--accent);
+        }
+        
+        .company-stat-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+        
+        .company-stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.3rem;
+        }
+        
+        .job-posting-form {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            margin-top: 2rem;
+        }
+        
+        .form-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .eval-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .eval-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+        }
+        
+        .eval-question {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .eval-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .eval-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .eval-progress {
+            height: 10px;
+            background: var(--gray);
+            border-radius: 5px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+        
+        .eval-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .skill-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .skill-level {
+            height: 8px;
+            background: var(--gray);
+            border-radius: 4px;
+            margin: 0.8rem 0;
+            overflow: hidden;
+        }
+        
+        .skill-level-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .skill-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        
+        .messages-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .message-card {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 3px solid var(--primary);
+            cursor: pointer;
+        }
+        
+        .message-card.unread {
+            border-left: 3px solid var(--accent);
+            background: rgba(16, 185, 129, 0.05);
+        }
+        
+        .message-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .message-time {
+            color: #6b7280;
+            font-size: 0.8rem;
+        }
+        
+        .message-preview {
+            color: #4b5563;
+            font-size: 0.9rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .dashboard-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .dashboard-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .progress-container {
+            margin: 1rem 0;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: var(--gray);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .chat-container {
+            display: flex;
+            height: 500px;
+            border: 1px solid var(--gray);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .chat-contacts {
+            width: 300px;
+            border-left: 1px solid var(--gray);
+            background: var(--white);
+            overflow-y: auto;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f5f5f5;
+        }
+        
+        .chat-header {
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .chat-body {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .chat-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--gray);
+            background: var(--white);
+        }
+        
+        .chat-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--gray);
+            border-radius: 20px;
+            resize: none;
+        }
+        
+        .contact {
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .contact:hover {
+            background: #f5f5f5;
+        }
+        
+        .contact.active {
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        .contact-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-name {
+            font-weight: 600;
+        }
+        
+        .contact-preview {
+            font-size: 0.8rem;
+            color: #6b7280;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .contact-time {
+            font-size: 0.7rem;
+            color: #6b7280;
+        }
+        
+        .contact-unread {
+            background: var(--accent);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .admin-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .admin-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+        
+        .admin-stat {
+            text-align: center;
+        }
+        
+        .admin-stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .admin-stat-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .user-table th, .user-table td {
+            padding: 0.8rem;
+            text-align: right;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .user-table th {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .user-status {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-left: 0.5rem;
+        }
+        
+        .status-active {
+            background: var(--accent);
+        }
+        
+        .status-inactive {
+            background: var(--gray);
+        }
+        
+        .trainer-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .trainer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .trainer-info {
+            flex: 1;
+        }
+        
+        .trainer-skills {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .company-card {
+            padding: 1rem;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .company-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .company-card p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .hr-section {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            margin-top: 2rem;
+        }
+        
+        .employee-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .employee-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .employee-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .employee-info {
+            flex: 1;
+        }
+        
+        .employee-position {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .employee-department {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+        
+        .attendance-status {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 0.5rem;
+        }
+        
+        .status-present {
+            background: var(--accent);
+        }
+        
+        .status-absent {
+            background: var(--danger);
+        }
+        
+        .status-late {
+            background: var(--warning);
+        }
+        
+        .leave-request {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .leave-request.approved {
+            border-left: 4px solid var(--accent);
+        }
+        
+        .leave-request.rejected {
+            border-left: 4px solid var(--danger);
+        }
+        
+        .payroll-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--secondary), var(--primary-dark));
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .footer-link {
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        .footer-link:hover {
+            opacity: 0.8;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 100;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification-icon {
+            font-size: 1.5rem;
+        }
+        
+        .notification-success {
+            border-right: 4px solid var(--accent);
+        }
+        
+        .notification-success .notification-icon {
+            color: var(--accent);
+        }
+        
+        .notification-error {
+            border-right: 4px solid var(--danger);
+        }
+        
+        .notification-error .notification-icon {
+            color: var(--danger);
+        }
+        
+        [dir="ltr"] {
+            direction: ltr;
+            text-align: left;
+        }
+        
+        [dir="ltr"] .form-actions {
+            justify-content: flex-start;
+        }
+        
+        [dir="ltr"] .skill-tag .remove {
+            margin-left: 0.3rem;
+            margin-right: 0;
+        }
+        
+        [dir="ltr"] .message.sent {
+            border-bottom-right-radius: 15px;
+            border-bottom-left-radius: 0;
+        }
+        
+        [dir="ltr"] .message.received {
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 0;
+        }
+        
+        [dir="ltr"] .user-table th, 
+        [dir="ltr"] .user-table td {
+            text-align: left;
+        }
+        
+        [dir="ltr"] .user-status {
+            margin-left: 0;
+            margin-right: 0.5rem;
+        }
+        
+        [dir="ltr"] .notification {
+            right: auto;
+            left: 20px;
+            transform: translateX(-150%);
+        }
+        
+        [dir="ltr"] .notification.show {
+            transform: translateX(0);
+        }
+        
+        @media (max-width: 768px) {
+            .header-text h1 {
+                font-size: 1.5rem;
+            }
+            
+            .nav-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.5rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-cards, .company-stats {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .chat-container {
+                flex-direction: column;
+                height: 70vh;
+            }
+            
+            .chat-contacts {
+                width: 100%;
+                border-left: none;
+                border-bottom: 1px solid var(--gray);
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- خلفيات الأقسام -->
+        <div id="home-bg" class="section-bg active" style="background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')"></div>
+        <div id="jobseeker-bg" class="section-bg" style="background-image: url('https://images.unsplash.com/photo-1521791055366-0d553872125f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')"></div>
+        <div id="entreprise-bg" class="section-bg" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')"></div>
+        <div id="eval-bg" class="section-bg" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')"></div>
+        <div id="hr-bg" class="section-bg" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')"></div>
+        <div id="roadmap-bg" class="section-bg" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')"></div>
+        
+        <header>
+            <div class="logo-container">
+                <div class="logo" style="background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="header-text">
+                    <h1>IBA Talents</h1>
+                    <p>منصة المواهب الأفريقية للتوظيف والتدريب</p>
+                </div>
+            </div>
+            <div class="language-switcher">
+                <button onclick="changeLanguage('ar')" class="lang-btn active">العربية</button>
+                <button onclick="changeLanguage('fr')" class="lang-btn">Français</button>
+                <button onclick="changeLanguage('en')" class="lang-btn">English</button>
+            </div>
+        </header>
+        
+        <nav>
+            <div class="nav-container">
+                <button class="nav-btn active" onclick="showSection('home')">
+                    <i class="fas fa-home"></i> الرئيسية
+                </button>
+                <button class="nav-btn" onclick="showSection('jobseeker')">
+                    <i class="fas fa-user-tie"></i> باحث عن عمل
+                </button>
+                <button class="nav-btn" onclick="showSection('entreprise')">
+                    <i class="fas fa-building"></i> صاحب شركة
+                </button>
+                <button class="nav-btn" onclick="showSection('roadmap')">
+                    <i class="fas fa-road"></i> خارطة التطوير
+                </button>
+                <button class="nav-btn" onclick="showSection('hr')">
+                    <i class="fas fa-users-cog"></i> الموارد البشرية
+                </button>
+                <button class="nav-btn" onclick="showSection('eval')">
+                    <i class="fas fa-clipboard-check"></i> التقييم
+                </button>
+                <button class="nav-btn" onclick="showSection('skills')">
+                    <i class="fas fa-tools"></i> المهارات
+                </button>
+                <button class="nav-btn" onclick="showSection('messages')">
+                    <i class="fas fa-envelope"></i> الرسائل
+                </button>
+                <button class="nav-btn" onclick="showSection('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i> لوحة التحكم
+                </button>
+                <button class="nav-btn" onclick="showSection('chat')">
+                    <i class="fas fa-comments"></i> الدردشة
+                </button>
+                <button class="nav-btn" id="admin-btn" style="display: none;" onclick="showSection('admin')">
+                    <i class="fas fa-user-shield"></i> الإدارة
+                </button>
+            </div>
+        </nav>
+        
+        <div class="container">
+            <!-- الصفحة الرئيسية -->
+            <section id="home" class="active">
+                <div class="hero">
+                    <h2>مرحبًا بك في منصة IBA Talents</h2>
+                    <p>منصة متكاملة تربط بين المواهب الأفريقية وفرص العمل في مختلف المجالات. نوفر حلولاً شاملة للباحثين عن عمل وأصحاب الشركات.</p>
+                    
+                    <div class="action-btns">
+                        <button class="btn btn-primary" onclick="showSection('jobseeker')">
+                            <i class="fas fa-search"></i> ابحث عن عمل
+                        </button>
+                        <button class="btn btn-secondary" onclick="showSection('entreprise')">
+                            <i class="fas fa-briefcase"></i> نشر وظيفة
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3>تطوير المهارات</h3>
+                        <p>دورات تدريبية متخصصة لتنمية مهاراتك وزيادة فرصك الوظيفية</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>فرص عمل مميزة</h3>
+                        <p>آلاف الوظائف في مختلف التخصصات والمجالات</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>تتبع التقدم</h3>
+                        <p>أدوات متقدمة لمتابعة تقدمك وتطورك المهني</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <h3><i class="fas fa-quote-left"></i> تذكير ديني</h3>
+                    <p id="religious-reminder">"ومن يتق الله يجعل له مخرجًا ويرزقه من حيث لا يحتسب" (الطلاق: 2-3)</p>
+                    <button class="btn btn-secondary" onclick="showRandomReminder()">
+                        <i class="fas fa-sync-alt"></i> تذكير جديد
+                    </button>
+                </div>
+            </section>
+            
+            <!-- صفحة باحث عن عمل -->
+            <section id="jobseeker">
+                <div class="profile-section">
+                    <div class="profile-img-container">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200&q=80" alt="Profile" class="profile-img">
+                        <div class="profile-img-edit" onclick="document.getElementById('profile-upload').click()">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <input type="file" id="profile-upload" accept="image/*" style="display: none;" onchange="uploadProfileImage(event)">
+                    </div>
+                    <h2>ملفك الشخصي</h2>
+                </div>
+                
+                <div class="profile-info">
+                    <div class="form-group">
+                        <label for="fullname">الاسم الكامل</label>
+                        <input type="text" id="fullname" class="form-control" value="إبراهيم با">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="title">المسمى الوظيفي</label>
+                        <input type="text" id="title" class="form-control" value="دكتور ومطور تعليم عن بعد">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">الموقع</label>
+                        <input type="text" id="location" class="form-control" value="نواكشوط، موريتانيا">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" class="form-control" value="ibrahim@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" class="form-control" value="+22212345678">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>المهارات</label>
+                        <div class="skills-tags">
+                            <div class="skill-tag">
+                                التعليم الإلكتروني <span class="remove" onclick="removeSkill(this)">×</span>
+                            </div>
+                            <div class="skill-tag">
+                                تطوير الويب <span class="remove" onclick="removeSkill(this)">×</span>
+                            </div>
+                            <div class="skill-tag">
+                                إدارة التدريب <span class="remove" onclick="removeSkill(this)">×</span>
+                            </div>
+                            <div class="skill-tag">
+                                تصميم المناهج <span class="remove" onclick="removeSkill(this)">×</span>
+                            </div>
+                        </div>
+                        <div class="add-skill">
+                            <input type="text" id="newSkill" class="form-control" placeholder="أضف مهارة جديدة">
+                            <button class="btn btn-primary" onclick="addSkill()">
+                                <i class="fas fa-plus"></i> إضافة
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bio">نبذة عنك</label>
+                        <textarea id="bio" class="form-control">أنا دكتور متخصص في تطوير أنظمة التعلم عن بعد، مع خبرة تزيد عن 5 سنوات في تصميم وتنفيذ برامج التدريب الإلكتروني. لدي شغف كبير بتطوير المهارات الرقمية وتقديم حلول تعليمية مبتكرة.</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cv">السيرة الذاتية</label>
+                        <input type="file" id="cv" class="form-control">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-danger" onclick="resetProfileForm()">
+                            <i class="fas fa-times"></i> إلغاء
+                        </button>
+                        <button class="btn btn-primary" onclick="saveProfile()">
+                            <i class="fas fa-save"></i> حفظ التغييرات
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="stat-number">15</div>
+                        <p>وظيفة متاحة</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <div class="stat-number">3</div>
+                        <p>طلبات مرسلة</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stat-number">18</div>
+                        <p>زيارة لملفك</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-number">90%</div>
+                        <p>اكتمال الملف</p>
+                    </div>
+                </div>
+                
+                <button class="btn btn-secondary" onclick="searchJobs()" style="width: 100%;">
+                    <i class="fas fa-search"></i> استعراض الوظائف المتاحة
+                </button>
+            </section>
+            
+            <!-- صفحة صاحب الشركة -->
+            <section id="entreprise">
+                <div class="company-header">
+                    <h2><i class="fas fa-building"></i> لوحة تحكم الشركة</h2>
+                    <p>إدارة الوظائف والمتقدمين والعثور على أفضل المواهب</p>
+                </div>
+                
+                <div class="company-stats">
+                    <div class="company-stat">
+                        <div class="company-stat-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="company-stat-number">8</div>
+                        <p>وظيفة منشورة</p>
+                    </div>
+                    
+                    <div class="company-stat">
+                        <div class="company-stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="company-stat-number">124</div>
+                        <p>متقدم للوظائف</p>
+                    </div>
+                    
+                    <div class="company-stat">
+                        <div class="company-stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="company-stat-number">15</div>
+                        <p>مقابلة تمت</p>
+                    </div>
+                    
+                    <div class="company-stat">
+                        <div class="company-stat-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="company-stat-number">4</div>
+                        <p>تم تعيينهم</p>
+                    </div>
+                </div>
+                
+                <div class="job-posting-form">
+                    <h3 class="form-title"><i class="fas fa-plus-circle"></i> نشر وظيفة جديدة</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="job-title">عنوان الوظيفة</label>
+                            <input type="text" id="job-title" class="form-control" placeholder="مثال: مطور ويب أمامي">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="job-type">نوع الوظيفة</label>
+                            <select id="job-type" class="form-control">
+                                <option value="">اختر نوع الوظيفة</option>
+                                <option value="full-time">دوام كامل</option>
+                                <option value="part-time">دوام جزئي</option>
+                                <option value="remote">عمل عن بعد</option>
+                                <option value="internship">تدريب</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="job-location">الموقع</label>
+                            <input type="text" id="job-location" class="form-control" placeholder="المدينة أو الدولة">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="job-salary">الراتب</label>
+                            <input type="text" id="job-salary" class="form-control" placeholder="مثال: 10,000 - 15,000 درهم">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="job-description">وصف الوظيفة</label>
+                        <textarea id="job-description" class="form-control" placeholder="أدخل وصفًا تفصيليًا للوظيفة والمهام المطلوبة"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="job-requirements">المتطلبات</label>
+                        <textarea id="job-requirements" class="form-control" placeholder="أدخل المهارات والخبرات المطلوبة"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="job-benefits">المزايا</label>
+                        <textarea id="job-benefits" class="form-control" placeholder="أدخل المزايا التي تقدمها الشركة"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-danger" onclick="resetJobForm()">
+                            <i class="fas fa-times"></i> إلغاء
+                        </button>
+                        <button class="btn btn-primary" onclick="publishJob()">
+                            <i class="fas fa-paper-plane"></i> نشر الوظيفة
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- قسم البحث عن مدرب -->
+                <div class="feature-card" style="margin-top: 2rem;">
+                    <h3><i class="fas fa-chalkboard-teacher"></i> البحث عن مدرب</h3>
+                    <div class="form-group">
+                        <label for="trainer-specialty">التخصص</label>
+                        <input type="text" id="trainer-specialty" class="form-control" placeholder="أدخل تخصص المدرب">
+                    </div>
+                    <button class="btn btn-primary" onclick="searchTrainers()" style="width: 100%;">
+                        <i class="fas fa-search"></i> بحث عن مدربين
+                    </button>
+                    
+                    <div id="trainers-results" style="margin-top: 1rem; display: none;">
+                        <h4>نتائج البحث:</h4>
+                        <div class="trainer-card">
+                            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" class="trainer-avatar">
+                            <div class="trainer-info">
+                                <h5>د. محمد المدرب</h5>
+                                <p>متخصص في تطوير مهارات التعلم عن بعد</p>
+                                <div class="trainer-skills">
+                                    <span class="skill-tag">التعليم الإلكتروني</span>
+                                    <span class="skill-tag">تطوير المهارات</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" onclick="startChatWithTrainer(1)">
+                                <i class="fas fa-comments"></i> الدردشة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قسم الشركات التدريبية في موريتانيا -->
+                <div class="feature-card" style="margin-top: 2rem;">
+                    <h3><i class="fas fa-building"></i> شركات تدريبية في موريتانيا</h3>
+                    <div class="company-card">
+                        <h4>مركز النخبة للتدريب</h4>
+                        <p><i class="fas fa-map-marker-alt"></i> نواكشوط</p>
+                        <p><i class="fas fa-tags"></i> التعليم عن بعد، تطوير المهارات</p>
+                        <p><i class="fas fa-phone"></i> +22212345678</p>
+                    </div>
+                    
+                    <div class="company-card">
+                        <h4>أكاديمية المستقبل</h4>
+                        <p><i class="fas fa-map-marker-alt"></i> نواكشوط</p>
+                        <p><i class="fas fa-tags"></i> التدريب المهني، التقنية</p>
+                        <p><i class="fas fa-phone"></i> +22223456789</p>
+                    </div>
+                    
+                    <div class="company-card">
+                        <h4>مركز التنمية البشرية</h4>
+                        <p><i class="fas fa-map-marker-alt"></i> نواكشوط</p>
+                        <p><i class="fas fa-tags"></i> المهارات القيادية، التطوير الوظيفي</p>
+                        <p><i class="fas fa-phone"></i> +22234567890</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- صفحة خارطة التطوير المستقبلية -->
+            <section id="roadmap">
+                <div class="feature-card">
+                    <h3><i class="fas fa-road"></i> خارطة التطوير المستقبلية</h3>
+                    <p>أولويات الذكاء الاصطناعي وتطوير المنصة</p>
+                </div>
+                
+                <div class="roadmap-container">
+                    <div class="roadmap-sidebar">
+                        <div class="priority-section">
+                            <h2><i class="fas fa-route"></i> خارطة الأولويات</h2>
+                            <div class="priority-card">
+                                <h3>توصية ذكية للوظائف <span class="priority-indicator priority-high">عالي</span></h3>
+                                <p>خوارزمية تقترح وظائف بناءً على مهارات وسلوك المستخدم</p>
+                            </div>
+                            <div class="priority-card">
+                                <h3>تحليل شخصية المستخدم <span class="priority-indicator priority-high">عالي</span></h3>
+                                <p>تقييم نقاط القوة ونقاط التطوير واقتراح خطوات عملية</p>
+                            </div>
+                            <div class="priority-card">
+                                <h3>Coach AI شخصي <span class="priority-indicator priority-medium">متوسط</span></h3>
+                                <p>روبوت يقدم نصائح يومية لتحسين CV والتحضير للمقابلات</p>
+                            </div>
+                        </div>
+                        
+                        <div class="priority-section">
+                            <h2><i class="fas fa-gem"></i> المرحلة القادمة</h2>
+                            <div class="priority-card">
+                                <h3>نظام النقاط والجيميفيكيشن <span class="priority-indicator priority-high">عالي</span></h3>
+                                <p>ربط الإنجازات اليومية بالنقاط والمكافآت</p>
+                            </div>
+                            <div class="priority-card">
+                                <h3>التعليم المصغر <span class="priority-indicator priority-medium">متوسط</span></h3>
+                                <p>دورات قصيرة 5-10 دقائق مع تقييم فوري</p>
+                            </div>
+                        </div>
+                        
+                        <div class="priority-section">
+                            <h2><i class="fas fa-lightbulb"></i> مستقبلية متقدمة</h2>
+                            <div class="priority-card">
+                                <h3>الواقع المعزز للمهارات <span class="priority-indicator priority-low">منخفض</span></h3>
+                                <p>تجربة مهارات العمل افتراضياً قبل التطبيق</p>
+                            </div>
+                            <div class="priority-card">
+                                <h3>تحليل المشاعر <span class="priority-indicator priority-low">منخفض</span></h3>
+                                <p>فهم شعور المستخدم أثناء التفاعل لتحسين التجربة</p>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-insights">
+                            <h3><i class="fas fa-brain"></i> تحليلات الذكاء الاصطناعي</h3>
+                            <div class="insight-item">
+                                <div class="insight-icon"><i class="fas fa-chart-line"></i></div>
+                                <div>
+                                    <p>تم تحليل 1,245 ملف شخصي بنجاح</p>
+                                    <small>زيادة 24% عن الشهر الماضي</small>
+                                </div>
+                            </div>
+                            <div class="insight-item">
+                                <div class="insight-icon"><i class="fas fa-briefcase"></i></div>
+                                <div>
+                                    <p>89% من المستخدمين وجدوا توصيات الوظائف مفيدة</p>
+                                    <small>معدل النقر 35% أعلى من المتوسط</small>
+                                </div>
+                            </div>
+                            <div class="insight-item">
+                                <div class="insight-icon"><i class="fas fa-user-graduate"></i></div>
+                                <div>
+                                    <p>توصيات Coach AI زادت فرص التوظيف بنسبة 42%</p>
+                                    <small>بمعدل 3.2 مقابلة لكل مستخدم</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-features">
+                        <div class="feature-tabs">
+                            <button class="tab-btn active" onclick="showTab('job-tab')">الوظائف الموصى بها</button>
+                            <button class="tab-btn" onclick="showTab('personality-tab')">تحليل الشخصية</button>
+                            <button class="tab-btn" onclick="showTab('coach-tab')">Coach AI</button>
+                        </div>
+                        
+                        <div id="job-tab" class="feature-content active">
+                            <h3><i class="fas fa-briefcase"></i> الوظائف الموصى بها لك</h3>
+                            <p>بناءً على مهاراتك وخبراتك وسلوكك على المنصة</p>
+                            
+                            <div class="job-card">
+                                <h3>مدير مشاريع تعليم إلكتروني</h3>
+                                <div class="job-meta">
+                                    <span><i class="fas fa-building"></i> أكاديمية المستقبل الرقمي</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> نواكشوط - العمل عن بعد</span>
+                                    <span><i class="fas fa-coins"></i> 25,000-30,000 MRU</span>
+                                </div>
+                                <p>إدارة وتطوير مشاريع التعليم الإلكتروني، تصميم المناهج الرقمية، والإشراف على فرق التطوير.</p>
+                                <span class="job-match">تطابق 92%</span>
+                            </div>
+                            
+                            <div class="job-card">
+                                <h3>خبير تطوير مناهج رقمية</h3>
+                                <div class="job-meta">
+                                    <span><i class="fas fa-building"></i> مركز التميز للتدريب</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> نواكشوط - هجين</span>
+                                    <span><i class="fas fa-coins"></i> 20,000-25,000 MRU</span>
+                                </div>
+                                <p>تصميم وتطوير المناهج التدريبية الرقمية، إنشاء محتوى تفاعلي، وتقييم فعالية البرامج التعليمية.</p>
+                                <span class="job-match">تطابق 87%</span>
+                            </div>
+                            
+                            <div class="job-card">
+                                <h3>مستشار تحول رقمي في التعليم</h3>
+                                <div class="job-meta">
+                                    <span><i class="fas fa-building"></i> شركة التقنية المتقدمة</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> نواكشوط - دوام كامل</span>
+                                    <span><i class="fas fa-coins"></i> 30,000-35,000 MRU</span>
+                                </div>
+                                <p>تقديم استشارات للمؤسسات التعليمية في عملية التحول الرقمي، تصميم استراتيجيات التعلم الإلكتروني.</p>
+                                <span class="job-match">تطابق 83%</span>
+                            </div>
+                            
+                            <div class="timeline-container">
+                                <div class="timeline-title">
+                                    <i class="fas fa-road"></i>
+                                    <h3>خطة التطوير المستقبلية</h3>
+                                </div>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-content">
+                                            <div class="timeline-date">Q3 2025</div>
+                                            <h4>إطلاق نظام التوصية الذكية</h4>
+                                            <p>دمج خوارزميات التعلم الآلي لتوصيات الوظائف الدقيقة</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-content">
+                                            <div class="timeline-date">Q4 2025</div>
+                                            <h4>توسيع تحليل الشخصية</h4>
+                                            <p>إضافة تقييم المهارات الناعمة والقيادية</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-content">
+                                            <div class="timeline-date">Q1 2026</div>
+                                            <h4>دمج Coach AI مع نظام الجيميفيكيشن</h4>
+                                            <p>مكافآت ونقاط للتقدم في التطوير المهني</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-content">
+                                            <div class="timeline-date">Q2 2026</div>
+                                            <h4>التكامل مع منصات التوظيف العالمية</h4>
+                                            <p>ربط توصيات الوظائف بفرص عمل دولية</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="personality-tab" class="feature-content">
+                            <h3><i class="fas fa-user"></i> تحليل شخصيتك المهنية</h3>
+                            <p>بناءً على نشاطك وتقييماتك على المنصة</p>
+                            
+                            <div class="personality-grid">
+                                <div class="personality-card">
+                                    <div class="personality-icon"><i class="fas fa-lightbulb"></i></div>
+                                    <h4>الإبداع وحل المشكلات</h4>
+                                    <div class="strength-level">
+                                        <div class="strength-fill" style="width: 85%"></div>
+                                    </div>
+                                    <p>85% قوي جداً</p>
+                                </div>
+                                <div class="personality-card">
+                                    <div class="personality-icon"><i class="fas fa-users"></i></div>
+                                    <h4>العمل الجماعي</h4>
+                                    <div class="strength-level">
+                                        <div class="strength-fill" style="width: 70%"></div>
+                                    </div>
+                                    <p>70% جيد</p>
+                                </div>
+                                <div class="personality-card">
+                                    <div class="personality-icon"><i class="fas fa-chart-line"></i></div>
+                                    <h4>التخطيط الاستراتيجي</h4>
+                                    <div class="strength-level">
+                                        <div class="strength-fill" style="width: 90%"></div>
+                                    </div>
+                                    <p>90% ممتاز</p>
+                                </div>
+                                <div class="personality-card">
+                                    <div class="personality-icon"><i class="fas fa-comments"></i></div>
+                                    <h4>التواصل الفعال</h4>
+                                    <div class="strength-level">
+                                        <div class="strength-fill" style="width: 65%"></div>
+                                    </div>
+                                    <p>65% يحتاج تطوير</p>
+                                </div>
+                            </div>
+                            
+                            <div class="ai-insights">
+                                <h3><i class="fas fa-bullseye"></i> خطوات تطوير مقترحة</h3>
+                                <div class="insight-item">
+                                    <div class="insight-icon"><i class="fas fa-1"></i></div>
+                                    <div>
+                                        <p>دورة متقدمة في التواصل الفعال والقيادة</p>
+                                        <small>مدة 4 أسابيع - 3 ساعات أسبوعياً</small>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-icon"><i class="fas fa-2"></i></div>
+                                    <div>
+                                        <p>ورشة عمل: إدارة الفرق عن بعد</p>
+                                        <small>مدة يومين - شهادة معتمدة</small>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-icon"><i class="fas fa-3"></i></div>
+                                    <div>
+                                        <p>تحدي: قيادة مشروع افتراضي</p>
+                                        <small>مدة أسبوعين - مكافأة 500 نقطة</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="coach-tab" class="feature-content">
+                            <h3><i class="fas fa-robot"></i> Coach AI الشخصي</h3>
+                            <p>مساعدك الذكي للتطوير المهني اليومي</p>
+                            
+                            <div class="coach-container">
+                                <div class="coach-header">
+                                    <div class="coach-avatar">AI</div>
+                                    <div>Coach Talents - مساعدك المهني</div>
+                                </div>
+                                <div class="coach-body">
+                                    <div class="message received">
+                                        مرحباً! أنا مساعدك الذكي في رحلتك المهنية. كيف يمكنني مساعدتك اليوم؟
+                                        <span class="message-time">الآن</span>
+                                    </div>
+                                    <div class="message received">
+                                        لدي لك بعض النصائح بناءً على تحليل ملفك الشخصي:
+                                        <br>1. مهاراتك في التخطيط الاستراتيجي ممتازة (90%)
+                                        <br>2. اقترح تطوير مهارات التواصل (65%)
+                                        <br>3. لديك 3 توصيات وظيفية جديدة
+                                        <span class="message-time">الآن</span>
+                                    </div>
+                                    <div class="message sent">
+                                        كيف يمكنني تحسين سيرتي الذاتية؟
+                                        <span class="message-time">الآن</span>
+                                    </div>
+                                    <div class="message received">
+                                        ممتاز! إليك نصائح لتحسين السيرة الذاتية:
+                                        <br>1. ركز على إنجازاتك في مشاريع التعلم الإلكتروني
+                                        <br>2. أضف الأرقام والإحصائيات (مثلاً: "طورت مناهج لـ 500+ متدرب")
+                                        <br>3. سلط الضوء على شهاداتك في التخطيط الاستراتيجي
+                                        <br>4. استخدم أفعال قوية مثل "قادت"، "صممت"، "نفذت"
+                                        <span class="message-time">الآن</span>
+                                    </div>
+                                </div>
+                                <div class="coach-footer">
+                                    <textarea class="coach-input" placeholder="اكتب سؤالك هنا..."></textarea>
+                                    <button class="send-btn" id="coach-send-btn"><i class="fas fa-paper-plane"></i></button>
+                                </div>
+                            </div>
+                            
+                            <div class="ai-insights">
+                                <h3><i class="fas fa-chart-pie"></i> إحصائيات استخدام Coach AI</h3>
+                                <div class="insight-item">
+                                    <div class="insight-icon"><i class="fas fa-comment"></i></div>
+                                    <div>
+                                        <p>85% من المستخدمين يتبعون نصائح Coach AI</p>
+                                        <small>تحسن بنسبة 40% في فرص التوظيف</small>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-icon"><i class="fas fa-file-alt"></i></div>
+                                    <div>
+                                        <p>السير الذاتية المحسنة تحصل على 3x فرص أكثر</p>
+                                        <small>معدل نجاح 78% للمقابلات</small>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-icon"><i class="fas fa-clock"></i></div>
+                                    <div>
+                                        <p>متوسط 12 دقيقة يومياً مع المساعد</p>
+                                        <small>زيادة 25% في المشاركة الشهرية</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- صفحات أخرى (الموارد البشرية، التقييم، المهارات، الرسائل، لوحة التحكم، الدردشة، الإدارة) -->
+            <!-- تم اختصارها للحفاظ على الطول المعقول للكود -->
+            <!-- يمكن إضافتها حسب الحاجة -->
+            
+        </div>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" class="footer-link">عن المنصة</a>
+                    <a href="#" class="footer-link">الشروط والأحكام</a>
+                    <a href="#" class="footer-link">سياسة الخصوصية</a>
+                    <a href="#" class="footer-link">اتصل بنا</a>
+                </div>
+                <p>© 2025 IBA Talents. جميع الحقوق محفوظة</p>
+                <p>منصة توظيف وتدريب المواهب الأفريقية</p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- إشعارات -->
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="notification-content">
+            <div class="notification-title">تم بنجاح</div>
+            <div class="notification-message">تم حفظ التغييرات بنجاح</div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات التطبيق
+        const appData = {
+            currentUser: {
+                id: 1,
+                name: "إبراهيم با",
+                title: "دكتور ومطور تعليم عن بعد",
+                email: "ibrahim@example.com",
+                phone: "+22212345678",
+                location: "نواكشوط، موريتانيا",
+                skills: ["التعليم الإلكتروني", "تطوير الويب", "إدارة التدريب", "تصميم المناهج"],
+                bio: "أنا دكتور متخصص في تطوير أنظمة التعلم عن بعد، مع خبرة تزيد عن 5 سنوات في تصميم وتنفيذ برامج التدريب الإلكتروني. لدي شغف كبير بتطوير المهارات الرقمية وتقديم حلول تعليمية مبتكرة.",
+                type: "admin",
+                isJobSeeker: true,
+                specialty: "تعليم عن بعد",
+                avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200&q=80",
+                stats: {
+                    availableJobs: 15,
+                    applications: 3,
+                    profileViews: 18,
+                    profileCompletion: 90
+                }
+            },
+            currentLanguage: 'ar',
+            religiousReminders: [
+                "«ومن يتق الله يجعل له مخرجًا ويرزقه من حيث لا يحتسب» (الطلاق: 2-3)",
+                "«إنما الأعمال بالنيات وإنما لكل امرئ ما نوى» (حديث شريف)",
+                "«اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وضلع الدين وغلبة الرجال» (دعاء النبي صلى الله عليه وسلم)",
+                "«إذا سألت فاسأل الله، وإذا استعنت فاستعن بالله» (حديث شريف)",
+                "«ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار» (البقرة: 201)"
+            ]
+        };
+        
+        // عرض القسم المحدد
+        function showSection(sectionId) {
+            // إخفاء جميع الأقسام والخلفيات
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.section-bg').forEach(bg => {
+                bg.classList.remove('active');
+            });
+            
+            // إزالة التنشيط من جميع أزرار التنقل
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // عرض القسم والخلفية المحددة
+            document.getElementById(sectionId).classList.add('active');
+            document.getElementById(sectionId + '-bg').classList.add('active');
+            
+            // تنشيط زر التنقل المحدد
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.textContent.includes(sectionId === 'home' ? 'الرئيسية' : 
+                                           sectionId === 'jobseeker' ? 'باحث عن عمل' :
+                                           sectionId === 'entreprise' ? 'صاحب شركة' :
+                                           sectionId === 'roadmap' ? 'خارطة التطوير' :
+                                           sectionId === 'hr' ? 'الموارد البشرية' :
+                                           sectionId === 'eval' ? 'التقييم' :
+                                           sectionId === 'skills' ? 'المهارات' :
+                                           sectionId === 'messages' ? 'الرسائل' :
+                                           sectionId === 'dashboard' ? 'لوحة التحكم' :
+                                           sectionId === 'chat' ? 'الدردشة' :
+                                           sectionId === 'admin' ? 'الإدارة' : '')) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // إذا كان المستخدم مسؤولاً، عرض زر الإدارة
+            if (appData.currentUser.type === 'admin') {
+                document.getElementById('admin-btn').style.display = 'inline-flex';
+            } else {
+                document.getElementById('admin-btn').style.display = 'none';
+            }
+        }
+        
+        // حفظ الملف الشخصي
+        function saveProfile() {
+            const fullName = document.getElementById('fullname').value;
+            const title = document.getElementById('title').value;
+            const location = document.getElementById('location').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const bio = document.getElementById('bio').value;
+            
+            // تحديث بيانات المستخدم
+            appData.currentUser.name = fullName;
+            appData.currentUser.title = title;
+            appData.currentUser.location = location;
+            appData.currentUser.email = email;
+            appData.currentUser.phone = phone;
+            appData.currentUser.bio = bio;
+            
+            showNotification('تم تحديث الملف الشخصي بنجاح', 'success');
+        }
+        
+        // إعادة تعيين نموذج الملف الشخصي
+        function resetProfileForm() {
+            document.getElementById('fullname').value = appData.currentUser.name;
+            document.getElementById('title').value = appData.currentUser.title;
+            document.getElementById('location').value = appData.currentUser.location;
+            document.getElementById('email').value = appData.currentUser.email;
+            document.getElementById('phone').value = appData.currentUser.phone;
+            document.getElementById('bio').value = appData.currentUser.bio;
+        }
+        
+        // رفع صورة الملف الشخصي
+        function uploadProfileImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.querySelector('.profile-img').src = e.target.result;
+                    appData.currentUser.avatar = e.target.result;
+                    showNotification('تم تحديث صورة الملف الشخصي', 'success');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // إضافة مهارة جديدة
+        function addSkill() {
+            const skillInput = document.getElementById('newSkill');
+            const skill = skillInput.value.trim();
+            
+            if (skill && !appData.currentUser.skills.includes(skill)) {
+                appData.currentUser.skills.push(skill);
+                
+                const skillsContainer = document.querySelector('.skills-tags');
+                const newSkill = document.createElement('div');
+                newSkill.className = 'skill-tag';
+                newSkill.innerHTML = `${skill} <span class="remove" onclick="removeSkill(this)">×</span>`;
+                skillsContainer.appendChild(newSkill);
+                
+                skillInput.value = '';
+                showNotification('تمت إضافة المهارة بنجاح', 'success');
+            } else if (appData.currentUser.skills.includes(skill)) {
+                showNotification('هذه المهارة موجودة بالفعل', 'error');
+            }
+        }
+        
+        // إزالة مهارة
+        function removeSkill(element) {
+            const skillTag = element.parentElement;
+            const skill = skillTag.textContent.replace('×', '').trim();
+            
+            appData.currentUser.skills = appData.currentUser.skills.filter(s => s !== skill);
+            skillTag.remove();
+            showNotification('تمت إزالة المهارة', 'success');
+        }
+        
+        // البحث عن وظائف
+        function searchJobs() {
+            showNotification('سيتم نقلك إلى صفحة الوظائف المتاحة', 'success');
+        }
+        
+        // البحث عن مدربين
+        function searchTrainers() {
+            const specialty = document.getElementById('trainer-specialty').value.trim();
+            if (!specialty) {
+                showNotification('الرجاء إدخال تخصص المدرب', 'error');
+                return;
+            }
+            
+            document.getElementById('trainers-results').style.display = 'block';
+            showNotification(`تم العثور على مدربين في تخصص ${specialty}`, 'success');
+        }
+        
+        // بدء الدردشة مع مدرب
+        function startChatWithTrainer(trainerId) {
+            showSection('chat');
+            showNotification('تم فتح دردشة مع المدرب', 'success');
+        }
+        
+        // نشر وظيفة جديدة
+        function publishJob() {
+            const title = document.getElementById('job-title').value;
+            const type = document.getElementById('job-type').value;
+            const location = document.getElementById('job-location').value;
+            const salary = document.getElementById('job-salary').value;
+            const description = document.getElementById('job-description').value;
+            const requirements = document.getElementById('job-requirements').value;
+            const benefits = document.getElementById('job-benefits').value;
+            
+            if (!title || !type || !location) {
+                showNotification('الرجاء إدخال البيانات المطلوبة', 'error');
+                return;
+            }
+            
+            showNotification(`تم نشر الوظيفة "${title}" بنجاح`, 'success');
+            resetJobForm();
+        }
+        
+        // إعادة تعيين نموذج الوظيفة
+        function resetJobForm() {
+            document.getElementById('job-title').value = '';
+            document.getElementById('job-type').value = '';
+            document.getElementById('job-location').value = '';
+            document.getElementById('job-salary').value = '';
+            document.getElementById('job-description').value = '';
+            document.getElementById('job-requirements').value = '';
+            document.getElementById('job-benefits').value = '';
+        }
+        
+        // عرض إشعار
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            const icon = notification.querySelector('.notification-icon');
+            const content = notification.querySelector('.notification-content');
+            
+            // تحديد نوع الإشعار
+            notification.className = 'notification';
+            notification.classList.add('notification-' + type);
+            
+            // تحديث المحتوى
+            content.querySelector('.notification-message').textContent = message;
+            
+            // تحديد الأيقونة
+            icon.className = 'notification-icon';
+            if (type === 'success') {
+                icon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                content.querySelector('.notification-title').textContent = 'تم بنجاح';
+            } else {
+                icon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+                content.querySelector('.notification-title').textContent = 'خطأ';
+            }
+            
+            // عرض الإشعار
+            notification.classList.add('show');
+            
+            // إخفاء الإشعار بعد 5 ثواني
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+        
+        // تغيير اللغة
+        function changeLanguage(lang) {
+            appData.currentLanguage = lang;
+            
+            // تغيير اتجاه الصفحة
+            document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            // تحديث أزرار اللغة
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === (lang === 'ar' ? 'العربية' : lang === 'fr' ? 'Français' : 'English')) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+        
+        // عرض تذكير ديني عشوائي
+        function showRandomReminder() {
+            const randomIndex = Math.floor(Math.random() * appData.religiousReminders.length);
+            document.getElementById('religious-reminder').textContent = appData.religiousReminders[randomIndex];
+        }
+        
+        // وظائف خارطة التطوير
+        function showTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.feature-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Deactivate all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Activate clicked button
+            event.currentTarget.classList.add('active');
+        }
+        
+        // Send message in coach chat
+        document.getElementById('coach-send-btn').addEventListener('click', function() {
+            const input = document.querySelector('.coach-input');
+            const message = input.value.trim();
+            
+            if (message) {
+                const chatBody = document.querySelector('.coach-body');
+                
+                // Add user message
+                const userMsg = document.createElement('div');
+                userMsg.className = 'message sent';
+                userMsg.innerHTML = `${message} <span class="message-time">الآن</span>`;
+                chatBody.appendChild(userMsg);
+                
+                // Clear input
+                input.value = '';
+                
+                // Scroll to bottom
+                chatBody.scrollTop = chatBody.scrollHeight;
+                
+                // Simulate AI response after delay
+                setTimeout(() => {
+                    const responses = [
+                        "هذا سؤال ممتاز! بناءً على خبرتك، أنصحك بالتركيز على مشاريع التعلم الإلكتروني التي قمت بها.",
+                        "لتحسين سيرتك الذاتية، يمكنك إضافة قسم للإنجازات مع أرقام محددة مثل عدد المتدربين أو المشاريع.",
+                        "بالنسبة لهذا الموضوع، لدي دورة تدريبية قصيرة قد تفيدك. هل ترغب في معرفة المزيد؟",
+                        "لاحظت أن مهاراتك القيادية ممتازة. هل فكرت في التقدم لمناصب إدارية في مجال التعليم الإلكتروني؟",
+                        "بناءً على تحليل ملفك، لدي ثلاث توصيات وظيفية جديدة قد تهمك. هل ترغب في رؤيتها الآن؟"
+                    ];
+                    
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    
+                    const aiMsg = document.createElement('div');
+                    aiMsg.className = 'message received';
+                    aiMsg.innerHTML = `${randomResponse} <span class="message-time">الآن</span>`;
+                    chatBody.appendChild(aiMsg);
+                    
+                    // Scroll to bottom
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }, 1000);
+            }
+        });
+        
+        // Allow sending message with Enter key
+        document.querySelector('.coach-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                document.getElementById('coach-send-btn').click();
+            }
+        });
+        
+        // Initialize strength bars animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const bars = document.querySelectorAll('.strength-fill');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        });
+        
+        // تهيئة الصفحة عند التحميل
+        window.onload = function() {
+            showSection('home');
+            showRandomReminder();
+        };
+    </script>
+
+<!-- Firebase integration (added automatically) -->
+<!-- 1) ضع مفاتيح firebaseConfig داخل الكتلة أدناه -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script>
+  /* TODO: ضع مفاتيح firebaseConfig هنا */
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+
+  // --- Generic helper functions ---
+  function log(msg){ console.log('[FirebaseHelper]', msg); }
+  function showAlert(msg, isOk=true){
+    // try to find element with id="alerts" like in example; otherwise simple alert
+    const el = document.getElementById('alerts');
+    if(el){ el.innerHTML = '<div style="padding:10px;border-radius:8px;background:'+ (isOk?'#ecfdf5':'#ffeded') +';color:'+(isOk?'#065f46':'#7f1d1d')+'">'+msg+'</div>'; setTimeout(()=>el.innerHTML='',4000); }
+    else alert(msg);
+  }
+
+  // --- Auth helpers (email/password) ---
+  async function signUpWithEmail(email, password){
+    try{
+      await auth.createUserWithEmailAndPassword(email, password);
+      showAlert('تم إنشاء الحساب بنجاح ✅');
+      return true;
+    }catch(e){ showAlert('خطأ إنشاء الحساب: '+e.message, false); return false; }
+  }
+  async function signInWithEmail(email, password){
+    try{
+      await auth.signInWithEmailAndPassword(email, password);
+      showAlert('تم تسجيل الدخول ✅');
+      return true;
+    }catch(e){ showAlert('فشل تسجيل الدخول: '+e.message, false); return false; }
+  }
+  async function signOutUser(){
+    await auth.signOut();
+    showAlert('تم تسجيل الخروج ✅');
+  }
+
+  // --- Example: save profile data to users/{uid} ---
+  async function saveProfileData(data){
+    const user = auth.currentUser;
+    if(!user){ showAlert('الرجاء تسجيل الدخول', false); return; }
+    try{
+      await db.collection('users').doc(user.uid).set({...data, updatedAt: firebase.firestore.FieldValue.serverTimestamp()}, {merge:true});
+      showAlert('تم حفظ الملف الشخصي ✅');
+    }catch(e){ showAlert('فشل حفظ الملف: '+e.message, false); }
+  }
+
+  // --- Example: publish job ---
+  async function publishJob(data){
+    const user = auth.currentUser;
+    if(!user){ showAlert('الرجاء تسجيل الدخول', false); return; }
+    try{
+      await db.collection('jobs').add({...data, owner:user.uid, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+      showAlert('نُشرت الوظيفة ✅');
+    }catch(e){ showAlert('فشل نشر الوظيفة: '+e.message, false); }
+  }
+
+  // --- Auto UI binding (best-effort) ---
+  // If the uploaded HTML contains form controls with common IDs, bind them automatically:
+  document.addEventListener('DOMContentLoaded', ()=>{
+    // try to wire signup/login if elements present
+    const suBtn = document.getElementById('su_btn') || document.querySelector('[data-fb="signup"]');
+    const liBtn = document.getElementById('li_btn') || document.querySelector('[data-fb="login"]');
+    if(suBtn){
+      suBtn.addEventListener('click', ()=>{
+        const email = document.getElementById('su_email')?.value || document.querySelector('[data-fb="su_email"]')?.value;
+        const pass = document.getElementById('su_pass')?.value || document.querySelector('[data-fb="su_pass"]')?.value;
+        signUpWithEmail(email, pass);
+      });
+    }
+    if(liBtn){
+      liBtn.addEventListener('click', ()=>{
+        const email = document.getElementById('li_email')?.value || document.querySelector('[data-fb="li_email"]')?.value;
+        const pass = document.getElementById('li_pass')?.value || document.querySelector('[data-fb="li_pass"]')?.value;
+        signInWithEmail(email, pass);
+      });
+    }
+
+    // Try to bind save profile
+    const saveProfileBtn = document.getElementById('save_profile') || document.querySelector('[data-fb="save-profile"]');
+    if(saveProfileBtn){
+      saveProfileBtn.addEventListener('click', ()=>{
+        const data = {
+          fullname: (document.getElementById('pf_fullname')?.value || '').trim(),
+          title: (document.getElementById('pf_title')?.value || '').trim(),
+          location: (document.getElementById('pf_location')?.value || '').trim(),
+          phone: (document.getElementById('pf_phone')?.value || '').trim(),
+          bio: (document.getElementById('pf_bio')?.value || '').trim(),
+        };
+        saveProfileData(data);
+      });
+    }
+
+    const pubJobBtn = document.getElementById('publish_job') || document.querySelector('[data-fb="publish-job"]');
+    if(pubJobBtn){
+      pubJobBtn.addEventListener('click', ()=>{
+        const data = {
+          title: (document.getElementById('job_title')?.value || '').trim(),
+          type: (document.getElementById('job_type')?.value || '').trim(),
+          location: (document.getElementById('job_location')?.value || '').trim(),
+          salary: (document.getElementById('job_salary')?.value || '').trim(),
+          description: (document.getElementById('job_description')?.value || '').trim(),
+        };
+        publishJob(data);
+      });
+    }
+
+    // Show current user email in element with id="whoami" if present
+    auth.onAuthStateChanged(user=>{
+      const who = document.getElementById('whoami');
+      if(who) who.textContent = user ? user.email : 'غير مسجل';
+      // toggle container classes
+      document.body.classList.toggle('authed', !!user);
+    });
+  });
+</script>
+<!-- End Firebase integration -->
+</body>
+</html>
